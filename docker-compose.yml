@@ -1,0 +1,7 @@
+services:
+  frontend:
+    build: .
+    container_name: calidad-vida-frontend
+    ports:
+      - "4200:4200"
+    restart: unless-stopped

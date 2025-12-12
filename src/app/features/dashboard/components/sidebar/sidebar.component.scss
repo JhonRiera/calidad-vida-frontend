@@ -1,0 +1,200 @@
+.sidebar {
+  width: 250px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(102, 126, 234, 0.1);
+  height: calc(100vh - 73px); // Restar altura del header
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+
+  .sidebar-nav {
+    flex: 1;
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      .nav-item {
+        margin: 0.25rem 1rem;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba(102, 126, 234, 0.1);
+
+          .nav-link {
+            color: #667eea;
+
+            i {
+              color: #667eea;
+            }
+          }
+        }
+
+        &.active {
+          background: linear-gradient(
+            135deg,
+            rgba(102, 126, 234, 0.2) 0%,
+            rgba(118, 75, 162, 0.2) 100%
+          );
+          border-left: 4px solid #667eea;
+
+          .nav-link {
+            color: #667eea;
+            font-weight: 600;
+
+            i {
+              color: #667eea;
+            }
+          }
+        }
+
+        .nav-link {
+          display: flex;
+          align-items: center;
+          padding: 0.75rem 1rem;
+          color: #666;
+          text-decoration: none;
+          transition: all 0.3s ease;
+
+          i {
+            font-size: 1.1rem;
+            color: #888;
+            transition: all 0.3s ease;
+          }
+
+          span {
+            margin-left: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(102, 126, 234, 0.1);
+
+    .user-info {
+      display: flex;
+      align-items: center;
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-right: 0.75rem;
+
+        i {
+          font-size: 1.25rem;
+        }
+      }
+
+      .user-details {
+        .user-name {
+          font-weight: 600;
+          color: #333;
+          font-size: 0.9rem;
+        }
+
+        .user-role {
+          font-size: 0.75rem;
+          color: #888;
+        }
+      }
+    }
+  }
+}
+
+// Modo oscuro
+:host-context(.dark) {
+  .sidebar {
+    background: linear-gradient(
+      180deg,
+      rgba(26, 26, 46, 0.95) 0%,
+      rgba(22, 33, 62, 0.9) 100%
+    );
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+    .nav-item {
+      &:hover {
+        background: rgba(157, 78, 221, 0.1);
+
+        .nav-link {
+          color: #9d4edd;
+
+          i {
+            color: #9d4edd;
+          }
+        }
+      }
+
+      &.active {
+        background: linear-gradient(
+          135deg,
+          rgba(157, 78, 221, 0.2) 0%,
+          rgba(86, 11, 173, 0.2) 100%
+        );
+        border-left: 4px solid #9d4edd;
+
+        .nav-link {
+          color: #9d4edd;
+        }
+      }
+
+      .nav-link {
+        color: #ccc;
+
+        i {
+          color: #aaa;
+        }
+      }
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+      .user-details {
+        .user-name {
+          color: #fff;
+        }
+
+        .user-role {
+          color: #aaa;
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+
+    .nav-link span {
+      display: none;
+    }
+
+    .sidebar-footer {
+      .user-details {
+        display: none;
+      }
+
+      .user-avatar {
+        margin-right: 0;
+      }
+    }
+  }
+}
