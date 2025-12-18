@@ -14,16 +14,7 @@ import { of } from 'rxjs';
 
 @Component({
   selector: 'app-indicadores-cards',
-  template: `
-    <div class="map-container">
-      <highcharts-chart
-        [Highcharts]="Highcharts"
-        [options]="chartOptions"
-        [callbackFunction]="chartCallback"
-        style="width: 100%; height: 600px; display: block;"
-      ></highcharts-chart>
-    </div>
-  `,
+  templateUrl: './indicadores-card.component.html',
   styleUrls: ['./indicadores-card.component.scss'],
 })
 export class IndicadoresCardsComponent implements OnInit, OnDestroy, OnChanges {
@@ -133,7 +124,7 @@ export class IndicadoresCardsComponent implements OnInit, OnDestroy, OnChanges {
             click: (event: any) => this.onRegionClick(event.point),
           },
         },
-      ] as any, // Usamos 'as any' para evitar el error de tipo
+      ] as any,
       legend: {
         enabled: true,
         layout: 'vertical',

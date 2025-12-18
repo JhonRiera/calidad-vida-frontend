@@ -14,30 +14,8 @@ import { ThemeService } from '../../../../core/services/theme.service';
 
 @Component({
   selector: 'app-grafico-comparativo',
-  template: `
-    <div *ngIf="!data?.categories?.length" class="no-data">
-      No hay datos para mostrar
-    </div>
-    <highcharts-chart
-      *ngIf="data?.categories?.length"
-      [Highcharts]="Highcharts"
-      [options]="chartOptions"
-      style="width: 100%; height: 350px;"
-    >
-    </highcharts-chart>
-  `,
-  styles: [
-    `
-      .no-data {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 350px;
-        color: rgba(255, 255, 255, 0.5);
-        font-size: 16px;
-      }
-    `,
-  ],
+  templateUrl: './grafico-comparativo.component.html',
+  styleUrls: ['./grafico-comparativo.component.scss'],
 })
 export class GraficoComparativoComponent
   implements OnInit, OnDestroy, OnChanges

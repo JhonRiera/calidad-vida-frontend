@@ -13,35 +13,8 @@ import { ThemeService } from '../../../../core/services/theme.service';
 
 @Component({
   selector: 'app-temperatura-evolucion',
-  template: `
-    <div class="chart-container">
-      <highcharts-chart
-        [Highcharts]="Highcharts"
-        [options]="chartOptions"
-        style="width: 100%; height: 320px; display: block;"
-      >
-      </highcharts-chart>
-    </div>
-  `,
-  styles: [
-    `
-      .chart-container {
-        width: 100%;
-        height: 320px;
-        position: relative;
-      }
-
-      ::ng-deep .highcharts-container {
-        width: 100% !important;
-        height: 100% !important;
-      }
-
-      ::ng-deep .highcharts-root {
-        width: 100% !important;
-        height: 100% !important;
-      }
-    `,
-  ],
+  templateUrl: './temperatura-evolucion.component.html',
+  styleUrls: ['./temperatura-evolucion.component.scss'],
 })
 export class TemperaturaEvolucionComponent
   implements OnInit, OnDestroy, OnChanges
@@ -56,7 +29,6 @@ export class TemperaturaEvolucionComponent
   constructor(private themeService: ThemeService) {}
 
   ngOnInit() {
-    // Suscribirse a cambios de tema
     this.themeService.currentTheme$
       .pipe(takeUntil(this.destroy$))
       .subscribe((theme) => {
@@ -64,7 +36,6 @@ export class TemperaturaEvolucionComponent
         this.updateChart();
       });
 
-    // Crear configuración inicial
     this.updateChart();
   }
 
@@ -82,7 +53,6 @@ export class TemperaturaEvolucionComponent
   private updateChart(): void {
     const isDarkTheme = this.currentTheme === 'dark';
 
-    // Usar los datos que llegan del input
     const categories = this.data?.categories || [
       'Ene',
       'Feb',
@@ -132,7 +102,7 @@ export class TemperaturaEvolucionComponent
             "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         },
         height: 320,
-        spacing: [30, 15, 25, 15], // [top, right, bottom, left] - más espacio arriba para título
+        spacing: [30, 15, 25, 15],
         animation: {
           duration: 500,
         },
@@ -146,10 +116,10 @@ export class TemperaturaEvolucionComponent
         margin: 20,
         style: {
           color: isDarkTheme ? '#fff' : '#2c3e50',
-          fontSize: '16px', // Tamaño aumentado
+          fontSize: '16px',
           fontWeight: '600',
         },
-        y: 10, // Posición vertical
+        y: 10,
       },
       subtitle: {
         text:
@@ -159,20 +129,20 @@ export class TemperaturaEvolucionComponent
         align: 'left',
         style: {
           color: isDarkTheme ? 'rgba(255, 255, 255, 0.7)' : '#666',
-          fontSize: '13px', // Tamaño aumentado
+          fontSize: '13px',
         },
-        y: 30, // Posición más abajo
+        y: 30,
       },
       xAxis: {
         categories: categories,
         labels: {
           style: {
             color: isDarkTheme ? 'rgba(255, 255, 255, 0.8)' : '#666',
-            fontSize: '12px', // Tamaño aumentado
+            fontSize: '12px',
             fontWeight: '500',
           },
-          y: 20, // Bajar etiquetas un poco
-          rotation: 0, // Sin rotación para mejor legibilidad
+          y: 20,
+          rotation: 0,
         },
         lineColor: isDarkTheme ? 'rgba(255, 255, 255, 0.15)' : '#ddd',
         tickColor: isDarkTheme ? 'rgba(255, 255, 255, 0.15)' : '#ddd',
@@ -187,7 +157,7 @@ export class TemperaturaEvolucionComponent
           text: 'Temperatura (°C)',
           style: {
             color: isDarkTheme ? 'rgba(255, 255, 255, 0.8)' : '#666',
-            fontSize: '13px', // Tamaño aumentado
+            fontSize: '13px',
             fontWeight: '500',
           },
           margin: 15,
@@ -196,7 +166,7 @@ export class TemperaturaEvolucionComponent
         labels: {
           style: {
             color: isDarkTheme ? 'rgba(255, 255, 255, 0.8)' : '#666',
-            fontSize: '12px', // Tamaño aumentado
+            fontSize: '12px',
           },
           x: -5,
           formatter: function () {
@@ -216,7 +186,7 @@ export class TemperaturaEvolucionComponent
         spline: {
           marker: {
             enabled: true,
-            radius: 5, // Marcadores más grandes
+            radius: 5,
             symbol: 'circle',
             lineWidth: 2,
             lineColor: '#fff',
@@ -228,7 +198,7 @@ export class TemperaturaEvolucionComponent
               },
             },
           },
-          lineWidth: 3, // Líneas más gruesas
+          lineWidth: 3,
           states: {
             hover: {
               lineWidth: 4,
@@ -282,7 +252,6 @@ export class TemperaturaEvolucionComponent
               };
             })
           : [
-              // Serie de ejemplo cuando no hay datos
               {
                 name: 'Ejemplo Madrid',
                 type: 'spline',
@@ -351,7 +320,7 @@ export class TemperaturaEvolucionComponent
         shadow: isDarkTheme,
         style: {
           color: isDarkTheme ? '#fff' : '#333',
-          fontSize: '13px', // Tamaño aumentado
+          fontSize: '13px',
           padding: '12px',
           lineHeight: '1.4',
         },
@@ -412,7 +381,6 @@ export class TemperaturaEvolucionComponent
           },
         ],
       },
-      // Añadir un fondo de gradiente si no hay datos
       ...(seriesData.length === 0
         ? {
             plotBackgroundColor: isDarkTheme

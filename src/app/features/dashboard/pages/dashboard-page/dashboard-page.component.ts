@@ -52,7 +52,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   comunidadesData: ComunidadData[] = [];
   filteredData: ComunidadData[] = [];
 
-  // Datos de ejemplo para desarrollo
   comunidades: Comunidad[] = [
     { label: 'ANDALUCÍA', value: 'ANDALUCÍA' },
     { label: 'ARAGÓN', value: 'ARAGÓN' },
@@ -98,7 +97,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     { region: 'País Vasco', value: 88, color: '#F94144' },
   ];
 
-  // Estadísticas rápidas con iconos de Icons8
   quickStats: QuickStat[] = [
     {
       title: 'Salario Promedio',
@@ -214,20 +212,17 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
 
   indicadoresData: ComunidadData[] = [];
 
-  // Estado del componente
   selectedComunidades: string[] = [];
   selectedYear = 2024;
-  selectedTheme = 'dark'; // Por defecto dark para el tema futurista
+  selectedTheme = 'dark';
   salaryRange: number[] = [20000, 35000];
   minSalary = 18000;
   maxSalary = 40000;
   lastUpdate = new Date();
   isLoading = false;
 
-  // Formulario de filtros
   filterForm: FormGroup;
 
-  // Para gestión de suscripciones
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -267,7 +262,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   }
 
   private setupFilters(): void {
-    // Reactividad en filtros con debounce
     this.filterForm.valueChanges
       .pipe(debounceTime(500), takeUntil(this.destroy$))
       .subscribe((filters) => {
@@ -301,10 +295,8 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   }
 
   private setupTheme(): void {
-    // Aplicar tema oscuro por defecto para el diseño futurista
     this.themeService.setTheme('dark');
 
-    // Suscribirse a cambios de tema
     this.themeService.currentTheme$
       .pipe(takeUntil(this.destroy$))
       .subscribe((theme) => {
@@ -315,14 +307,12 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
 
   private setupAnimations(): void {
     if (this.isBrowser) {
-      // Configurar animaciones iniciales
       this.initializeParticles();
     }
   }
 
   private initializeParticles(): void {
-    // Lógica para inicializar partículas cósmicas
-    // Podrías integrar una librería de partículas aquí
+    //efecto particulas
   }
 
   private updateDashboardData(): void {
@@ -369,7 +359,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Verifica cada cálculo
     const avgSalary = this.calculateAverageSalary();
     const avgCosts = this.calculateAverageCosts();
     const avgTemp = this.calculateAverageTemperature();
@@ -451,36 +440,12 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     return average;
   }
 
-  private calculateAverageSavingsRate(): number {
-    if (this.filteredData.length === 0) return 0;
-    const totalRate = this.filteredData.reduce((sum, item) => {
-      if (item.salary > 0) {
-        return sum + ((item.salary - item.costs) / item.salary) * 100;
-      }
-      return sum;
-    }, 0);
-    return totalRate / this.filteredData.length;
-  }
-
-  private calculateAverageQualityScore(): number {
-    if (this.filteredData.length === 0) return 0;
-
-    const totalScore = this.filteredData.reduce((sum, item) => {
-      return (
-        sum + this.calculateQualityScore(item.salary, item.costs, item.avg_temp)
-      );
-    }, 0);
-
-    return totalScore / this.filteredData.length;
-  }
-
   private updateRankingData(): void {
     if (this.filteredData.length === 0) {
       this.rankingData = [];
       return;
     }
 
-    // Crear ranking basado en puntuación de calidad de vida
     const rankedData = this.filteredData
       .map((item) => ({
         ccaa: item.ccaa,
@@ -500,15 +465,12 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   }
 
   private applyThemeStyles(theme: string): void {
-    // Aplicar estilos específicos del tema
     const body = document.body;
-    body.className = ''; // Limpiar clases anteriores
+    body.className = '';
     body.classList.add(`theme-${theme}`);
   }
 
-  // Agregar función para remover chips
   removeChip(value: string): void {
-    // Filtra el string directamente
     this.selectedComunidades = this.selectedComunidades.filter(
       (c) => c !== value
     );
@@ -523,7 +485,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Datos para el mapa de regiones - Asegurar que se pasan todos los datos necesarios
     this.mapRegionsData = this.filteredData.map((item) => {
       const score = this.calculateQualityScore(
         item.salary,
@@ -537,17 +498,15 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
         region: regionName,
         value: score,
         color: this.getColorByScore(score),
-        // Asegurar que estos datos están presentes para el tooltip
         salario: item.salary,
         coste: item.costs,
         temperatura: item.avg_temp,
-        originalName: item.ccaa, // Mantener referencia al nombre original
+        originalName: item.ccaa,
       };
     });
   }
 
   private normalizeRegionName(regionName: string): string {
-    // Normalizar nombres para que coincidan con Highcharts
     const nameMapping: { [key: string]: string } = {
       ANDALUCÍA: 'Andalucía',
       ARAGÓN: 'Aragón',
@@ -591,7 +550,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Tomar todas las comunidades para comparación
     this.comparisonData = {
       categories: this.filteredData.map((item) => item.ccaa),
       series: [
@@ -602,10 +560,8 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   }
 
   private updateIndicadoresData(): void {
-    // Actualizar tabla de indicadores
     this.indicadoresData = this.filteredData;
   }
-  // Método para obtener color por región
   private getRegionColor(ccaa: string): string {
     const colors: { [key: string]: string } = {
       MADRID: '#577590',
@@ -632,17 +588,13 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     return colors[ccaa] || '#667eea';
   }
 
-  // Toggle para vista de temperatura
   toggleTemperatureView(): void {
-    // Implementar lógica de cambio de vista
     this.showInfo('Modo de vista de temperatura cambiado');
   }
 
-  // Exportar datos
   exportData(format: string): void {
     this.isLoading = true;
 
-    // Simular exportación
     setTimeout(() => {
       this.isLoading = false;
       this.showSuccess(`Datos exportados en formato ${format.toUpperCase()}`);
@@ -656,7 +608,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   }
 
   private downloadPDF(): void {
-    // Lógica para descargar PDF
     const link = document.createElement('a');
     link.href = '#';
     link.download = `quantum-dashboard-${
@@ -666,14 +617,11 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   }
 
   private downloadPNG(): void {
-    // Lógica para descargar PNG (podrías usar html2canvas)
     this.showInfo('La funcionalidad de exportación PNG está en desarrollo');
   }
 
-  // Compartir dashboard
   shareDashboard(): void {
     if (navigator.share) {
-      // Usar Web Share API si está disponible
       navigator
         .share({
           title: 'Quantum Dashboard',
@@ -683,7 +631,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
         .then(() => this.showSuccess('Dashboard compartido exitosamente'))
         .catch((error) => this.showError('Error al compartir: ' + error));
     } else {
-      // Fallback: copiar al portapapeles
       navigator.clipboard
         .writeText(window.location.href)
         .then(() => this.showInfo('Enlace copiado al portapapeles'))
@@ -694,17 +641,14 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
   applyFilters(filters?: any): void {
     this.isLoading = true;
 
-    // Si el año cambió, recargar datos de la API
     if (filters?.year && filters.year !== this.selectedYear) {
       this.selectedYear = filters.year;
       this.loadDataFromApi(filters);
       return;
     }
 
-    // 1. Copia TODOS los datos
     this.filteredData = [...this.comunidadesData];
 
-    // 2. Filtro por comunidades
     if (this.selectedComunidades?.length > 0) {
       this.filteredData = this.filteredData.filter((item) => {
         const isIncluded = this.selectedComunidades.includes(item.ccaa);
@@ -712,7 +656,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       });
     }
 
-    // 3. Filtro por rango salarial
     if (
       this.salaryRange[0] !== this.minSalary ||
       this.salaryRange[1] !== this.maxSalary
@@ -724,7 +667,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       );
     }
 
-    // 4. Actualiza el dashboard
     this.updateDashboardData();
     this.isLoading = false;
     this.lastUpdate = new Date();
@@ -739,10 +681,8 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
 
     const params: any = {};
 
-    // Solo año por ahora (la API podría soportar más filtros)
     if (filters.year) params.year = filters.year;
 
-    // Opcional: agregar otros filtros que la API soporte
     if (this.selectedComunidades?.length > 0) {
       params.ccaa = this.selectedComunidades.join(',');
     }
@@ -752,15 +692,8 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
-          // 1. Actualiza los datos base
           this.comunidadesData = data;
-
-          // 2. Copia TODOS los datos inicialmente
           this.filteredData = [...data];
-
-          // 3. REAPLICA TODOS LOS FILTROS EN ORDEN:
-
-          // A) Filtro por comunidades (SIEMPRE, incluso si se seleccionaron desde API)
           if (this.selectedComunidades?.length > 0) {
             this.filteredData = this.filteredData.filter((item) => {
               const isIncluded = this.selectedComunidades.includes(item.ccaa);
@@ -769,8 +702,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
               return isIncluded;
             });
           }
-
-          // B) Filtro por rango salarial
           if (
             this.salaryRange[0] !== this.minSalary ||
             this.salaryRange[1] !== this.maxSalary
@@ -781,8 +712,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
                 item.salary <= this.salaryRange[1]
             );
           }
-
-          // 4. Actualiza el dashboard con los datos filtrados
           this.updateDashboardData();
 
           this.isLoading = false;
@@ -801,7 +730,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       });
   }
 
-  // Método para aplicar filtros desde el botón (mantener compatibilidad)
   onApplyFilters(): void {
     this.applyFilters();
   }
@@ -812,25 +740,17 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
 
   onYearChange(year: number): void {
     this.selectedYear = year;
-
-    // Actualiza el formulario
     this.filterForm.patchValue({ year }, { emitEvent: false });
-
-    // Aplica filtros (esto recargará datos de la API si es necesario)
     this.applyFilters();
   }
 
   onSalaryRangeChange(range: number[]): void {
     this.salaryRange = range;
-
-    // Aplica filtros automáticamente cuando cambia el rango
     this.applyFilters();
   }
 
   refreshData(): void {
     this.isLoading = true;
-
-    // Recarga datos manteniendo el año actual
     const params: any = { year: this.selectedYear };
 
     if (this.selectedComunidades?.length > 0) {
@@ -845,7 +765,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
           this.comunidadesData = data;
           this.filteredData = [...data];
 
-          // Reaplica todos los filtros
           if (this.selectedComunidades?.length > 0) {
             this.filteredData = this.filteredData.filter((item) =>
               this.selectedComunidades.includes(item.ccaa)
@@ -875,7 +794,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       });
   }
 
-  // Métodos auxiliares para notificaciones
   private showSuccess(message: string): void {
     this.messageService.add({
       severity: 'success',
@@ -903,7 +821,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     });
   }
 
-  // Métodos para acceso desde template
   get selectedComunidadesLabels(): string {
     return this.selectedComunidades?.join(', ') || 'Todas';
   }
@@ -928,20 +845,17 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     return parseFloat(avg.toFixed(1));
   }
 
-  // Métodos para manejo de eventos de gráficos
   onChartClick(event: any): void {
-    // Aquí puedes implementar lógica al hacer click en gráficos
     if (event.seriesName) {
       this.showInfo(`Serie seleccionada: ${event.seriesName}`);
     }
   }
 
   onMapRegionClick(region: string): void {
-    this.selectedComunidades = [region]; // <-- Directamente el string
+    this.selectedComunidades = [region];
     this.applyFilters();
   }
 
-  // Métodos para cálculos en tiempo real
   calculateQualityScore(
     salario: number,
     costo: number,
@@ -954,12 +868,10 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     return Math.min(100, Math.round(salarioScore + costoScore + tempScore));
   }
 
-  // Método para formatear números
   formatNumber(num: number): string {
     return new Intl.NumberFormat('es-ES').format(num);
   }
 
-  // Método para formatear moneda
   formatCurrency(num: number): string {
     return new Intl.NumberFormat('es-ES', {
       style: 'currency',
@@ -968,7 +880,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     }).format(num);
   }
 
-  // Método para obtener el color basado en el score
   getScoreColor(score: number): string {
     if (score >= 90) return '#00ff88'; // Verde neón
     if (score >= 80) return '#00f3ff'; // Cian
@@ -977,7 +888,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     return '#ff4757'; // Rojo
   }
 
-  // Método para animar elementos
   animateElement(elementId: string, animation: string): void {
     if (this.isBrowser) {
       const element = document.getElementById(elementId);
@@ -990,51 +900,34 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
     }
   }
 
-  // Método para cargar más datos
   loadMoreData(): void {
     this.isLoading = true;
-    // Implementar lógica de paginación si es necesario
     setTimeout(() => {
       this.isLoading = false;
     }, 1000);
   }
 
-  // Método para resetear filtros
   resetFilters(): void {
-    // Limpia comunidades seleccionadas
     this.selectedComunidades = [];
-
-    // Restaura año por defecto
     this.selectedYear = 2024;
-
-    // Restaura rango salarial por defecto
     this.salaryRange = [this.minSalary, this.maxSalary];
-
-    // Actualiza el formulario
     this.filterForm.reset({
       year: 2024,
       ccaa: [],
     });
 
-    // Recarga datos con valores por defecto
     this.refreshData();
-
     this.showInfo('Filtros restablecidos a valores por defecto');
   }
-  // Método para simular datos en tiempo real
   simulateRealTimeData(): void {
-    // Simular actualización de datos en tiempo real
     const interval = setInterval(() => {
       if (!this.isLoading) {
-        // Actualizar algunos valores aleatoriamente
         this.quickStats.forEach((stat) => {
           if (Math.random() > 0.7) {
-            // Simular pequeño cambio
             const currentValue = parseFloat(stat.value.replace(/[^\d.-]/g, ''));
             const change = (Math.random() - 0.5) * currentValue * 0.05;
             const newValue = currentValue + change;
 
-            // Actualizar formato según el tipo
             if (
               stat.title.includes('Salario') ||
               stat.title.includes('Coste')
@@ -1045,8 +938,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
             } else if (stat.title.includes('Calidad')) {
               stat.value = `${(newValue / 10).toFixed(1)}/10`;
             }
-
-            // Actualizar progreso
             if (stat.progress) {
               stat.progress = Math.min(
                 100,
@@ -1055,25 +946,18 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
             }
           }
         });
-
-        // Actualizar hora de última actualización
         this.lastUpdate = new Date();
       }
     }, 5000);
-
-    // Limpiar intervalo al destruir el componente
     this.destroy$.subscribe(() => clearInterval(interval));
   }
 
   private loadTemperatureData(): void {
-    // Si no hay datos filtrados, mostrar gráfico vacío
     if (this.filteredData.length === 0) {
       this.temperatureData = { categories: [], series: [] };
       return;
     }
 
-    // Para el gráfico de temperatura, tomamos las 3 primeras comunidades seleccionadas
-    // o todas si hay menos de 3
     const comunidadesParaGrafico =
       this.selectedComunidades?.length > 0
         ? this.filteredData.filter((item) =>
@@ -1081,11 +965,8 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
           )
         : this.filteredData;
 
-    // Limitar a 3 comunidades para que el gráfico no se sature
     const topComunidades = comunidadesParaGrafico.slice(0, 3);
 
-    // Si no hay datos de temperatura reales, usar datos mock basados en la temperatura anual
-    // En un escenario real, deberías tener datos mensuales en tu API
     this.temperatureData = {
       categories: [
         'Ene',
@@ -1104,15 +985,12 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       series: topComunidades.map((comunidad) => ({
         name: comunidad.ccaa,
         data: this.generateMonthlyTemperatures(comunidad.avg_temp),
-        // Agregar la temperatura anual para mostrar en tooltip
         avgTemp: comunidad.avg_temp,
       })),
     };
   }
 
-  // Método mejorado para generar temperaturas mensuales
   private generateMonthlyTemperatures(annualAvg: number): number[] {
-    // Base estacional de España
     const seasonalPattern = {
       invierno: { months: [0, 1, 11], adjustment: -0.8 }, // Ene, Feb, Dic
       primavera: { months: [2, 3, 4], adjustment: 0.2 }, // Mar, Abr, May
@@ -1120,14 +998,11 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
       otoño: { months: [8, 9, 10], adjustment: -0.2 }, // Sep, Oct, Nov
     };
 
-    // Temperaturas base para España (aproximadas)
     const baseTemps = [8, 9, 12, 14, 18, 22, 26, 25, 21, 16, 11, 9];
 
-    // Ajustar según la temperatura anual de la comunidad
-    const adjustment = annualAvg - 16; // 16°C es aproximadamente la media de España
+    const adjustment = annualAvg - 16;
 
     return baseTemps.map((temp, index) => {
-      // Aplicar ajuste según la estación
       let seasonalAdjustment = 0;
       Object.values(seasonalPattern).forEach((season) => {
         if (season.months.includes(index)) {
@@ -1145,6 +1020,6 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
         ccaa: this.selectedComunidades,
       },
       { emitEvent: false }
-    ); // emitEvent: false para evitar bucle infinito
+    );
   }
 }

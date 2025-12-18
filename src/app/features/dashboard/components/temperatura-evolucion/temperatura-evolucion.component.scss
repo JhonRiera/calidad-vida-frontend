@@ -1,0 +1,15 @@
+.chart-container {
+  width: 100%;
+  height: 320px;
+  position: relative;
+}
+
+::ng-deep .highcharts-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+::ng-deep .highcharts-root {
+  width: 100% !important;
+  height: 100% !important;
+}

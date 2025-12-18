@@ -11,20 +11,12 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import e from 'express';
 
 declare var Highcharts: any;
 
 @Component({
   selector: 'app-mapa-regiones',
-  template: `
-    <div class="map-container">
-      <div *ngIf="loading" class="loading">
-        <i class="pi pi-spin pi-spinner"></i> Cargando mapa...
-      </div>
-      <div #mapContainer style="width: 100%; height: 600px;"></div>
-    </div>
-  `,
+  templateUrl: './mapa-regiones.component.html',
   styleUrls: ['./mapa-regiones.component.scss'],
 })
 export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -118,11 +110,9 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
       const mapsScript = document.createElement('script');
       mapsScript.src = 'https://code.highcharts.com/maps/modules/map.js';
       mapsScript.onload = () => {
-        // CAMBIA ESTO: Usa el mapa de comunidades autónomas en lugar de provincias
         const spainMapScript = document.createElement('script');
         spainMapScript.src =
           'https://code.highcharts.com/mapdata/countries/es/es-all-all.js';
-        // O alternativamente: 'https://code.highcharts.com/mapdata/countries/es/es-all-com-all.js'
 
         spainMapScript.onload = () => {
           setTimeout(() => {
@@ -243,7 +233,6 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
             },
           },
         },
-        // ⚠️ SOLUCIÓN: Usar colorAxis solo como referencia visual
         colorAxis: {
           enabled: false,
         },
@@ -279,13 +268,8 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
             data: seriesData,
             borderColor: 'rgba(255, 255, 255, 0.2)',
             borderWidth: 1,
-            // ⚠️ IMPORTANTE: Configurar nullColor para regiones sin datos
             nullColor: 'rgba(255, 255, 255, 0.1)',
-
-            // ⚠️ CLAVE: Esto permite que cada punto tenga su propio color
             colorByPoint: true,
-
-            // ⚠️ CLAVE: Asegurarse de que los colores de los datos se usen
             colors: seriesData.map(
               (d) => d.color || this.getColorByValue(d.value)
             ),
@@ -294,7 +278,7 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
                 color: '#3498db',
                 borderColor: 'rgba(255, 255, 255, 0.5)',
                 borderWidth: 2,
-                brightness: 1.2, // Aumenta brillo al hover
+                brightness: 1.2,
               },
               select: {
                 color: '#e74c3c',
@@ -437,19 +421,17 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
         const color = item.color || this.getColorByValue(item.value || 50);
 
         if (provinces && provinces.length > 0) {
-          // Agregar todas las provincias de esta comunidad con el mismo color
           provinces.forEach((provinceCode) => {
             result.push({
               'hc-key': provinceCode,
               name: this.getProvinceNameByCode(provinceCode),
               value: item.value || 50,
               color: color,
-              comunidad: regionName, // Guardar referencia a la comunidad
+              comunidad: regionName,
               ...(item as any),
             });
           });
         } else {
-          // Fallback: usar el código directo
           const regionCode = this.getRegionCodeByName(regionName);
           result.push({
             'hc-key': regionCode,
@@ -528,7 +510,6 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private getRegionCodeByName(regionName: string): string {
-    // Mapa de comunidades autónomas a sus provincias (hc-key)
     const comunidadToProvinces: { [key: string]: string[] } = {
       Andalucía: [
         'es-an',
@@ -571,15 +552,12 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
       'La Rioja': ['es-lo'],
     };
 
-    // Para simplificar, tomamos la primera provincia como representativa
-    // En una solución más avanzada, necesitarías colorear todas las provincias de la comunidad
     const provinces = comunidadToProvinces[regionName];
 
     if (provinces && provinces.length > 0) {
-      return provinces[0]; // Devuelve la primera provincia como representante
+      return provinces[0];
     }
 
-    // Fallback para nombres en mayúsculas
     const normalizedName =
       regionName.charAt(0).toUpperCase() + regionName.slice(1).toLowerCase();
     const normalizedProvinces = comunidadToProvinces[normalizedName];
@@ -588,7 +566,6 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
       return normalizedProvinces[0];
     }
 
-    // Si no se encuentra, intenta mapear directamente
     const directMapping: { [key: string]: string } = {
       Andalucía: 'es-an',
       Aragón: 'es-hu',
@@ -703,7 +680,6 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
       if (this.isBrowser && this.chart) {
         this.updateMapWithNewData();
       } else if (this.isBrowser && !this.chart) {
-        // Si no hay chart pero hay datos, renderizar de nuevo
         setTimeout(() => this.renderMap(), 100);
       }
     }
@@ -714,10 +690,8 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const newData = this.prepareMapData();
 
-    // Actualizar los datos de la serie
     this.chart.series[0].setData(newData, true, true, false);
 
-    // También actualizar colores
     this.chart.series[0].update(
       {
         colors: newData.map((d) => d.color || this.getColorByValue(d.value)),
@@ -725,7 +699,6 @@ export class MapaRegionesComponent implements OnInit, AfterViewInit, OnDestroy {
       false
     );
 
-    // Forzar redibujado completo
     this.chart.redraw();
   }
   private onRegionClick(point: any): void {
